@@ -1,8 +1,10 @@
 'use client'
 
+import dynamic from "next/dynamic"
 import { personalInfo } from "@/lib/constants"
-import Iridescence from "./Iridescence"
 import { useLanguage } from "@/contexts/LanguageContext"
+
+const Iridescence = dynamic(() => import("./Iridescence"), { ssr: false })
 
 export default function Hero() {
   const { t } = useLanguage()

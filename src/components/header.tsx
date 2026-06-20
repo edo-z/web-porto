@@ -1,5 +1,6 @@
 'use client'
 
+import { useMemo } from "react"
 import { navLinks } from "@/lib/constants"
 import Dock from "./Dock"
 import type { DockItemData } from "./Dock"
@@ -28,7 +29,7 @@ export default function Header() {
     setLang(lang === 'en' ? 'id' : 'en')
   }
 
-  const dockItems: DockItemData[] = [
+  const dockItems = useMemo<DockItemData[]>(() => [
     ...navLinks.map((link) => ({
       icon: iconMap[link.href] ?? null,
       label: t(`nav.${link.href.replace('#', '')}`),
@@ -46,7 +47,7 @@ export default function Header() {
       onClick: toggleLang,
       className: "bg-white/10 border border-white/20",
     },
-  ]
+  ], [lang, t])
 
   return (
     <div className="fixed bottom-0 inset-x-0 z-50 flex justify-center pointer-events-none">

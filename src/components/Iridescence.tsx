@@ -132,7 +132,6 @@ export default function Iridescence({
         ctn.removeEventListener('mousemove', handleMouseMove);
       }
       ctn.removeChild(gl.canvas);
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
   }, [color, speed, amplitude, mouseReact]);
 

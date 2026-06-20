@@ -19,7 +19,6 @@ Personal portfolio website showcasing skills, projects, and experience.
 - Styling: Tailwind CSS
 - Animation: GSAP + @gsap/react (ScrollTrigger, Timeline, SplitText)
 - Icons: react-icons (Font Awesome)
-- Component library: shadcn/ui + react-bits (MagicBento, Dock, Aurora, TiltedCard, LogoLoop, LightRays)
 - Package manager: npm
 - Backend: none
 - Database: none
@@ -49,12 +48,10 @@ src/
 │   ├── constants.ts   # All portfolio data (skills, projects, etc.)
 │   └── translations.ts # EN/ID i18n dictionary
 └── shadcn components:
-    ├── Aurora.tsx     # WebGL animated aurora background
     ├── Dock.tsx       # macOS-style dock nav (glass effect)
     ├── TiltedCard.tsx # 3D tilt image card
     ├── LogoLoop.tsx   # Infinite scroll logo carousel
     ├── LightRays.tsx  # WebGL volumetric light rays
-    ├── MagicBento.tsx # Interactive bento grid with particles/tilt/border glow
     └── GlassSurface.tsx # SVG-based glassmorphism (available)
 
 ## Conventions
@@ -70,3 +67,15 @@ BEFORE writing any code, the agent MUST:
 2. Declare blast radius (which files will/won't be touched)
 3. Run `goldilocks` skill to calibrate response size
 4. Load `anti-redesign` skill before touching existing files
+
+## Current State
+- Phase: DONE (initial project build complete)
+- 6 prior sessions documented (session-001 through session-006)
+- All sections implemented: Hero, About, HorizontalScroll, Projects, Experience, Contact, Footer, Header
+- i18n (EN/ID) via LanguageContext
+- GSAP animations throughout (ScrollTrigger, SplitText, timeline)
+- shadcn/react-bits components: Aurora, Dock, TiltedCard, LogoLoop, LightRays, MagicBento, Iridescence, Silk
+- Hosted at https://its.aldozeno.my.id via Cloudflare Tunnel
+- Dead components removed (MagicBento, Aurora, Silk, CountUp, pre-footer — ~1.8k lines)
+- Heavy components lazy-loaded via `next/dynamic`: Iridescence (hero + footer), LightRays + LogoLoop (about)
+- Next: pick a feature, bugfix, or preview with `npm run dev`

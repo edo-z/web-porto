@@ -3,6 +3,7 @@ import { Fraunces, Outfit, Geist } from "next/font/google"
 import "./globals.css"
 import { cn } from "@/lib/utils"
 import { LanguageProvider } from "@/contexts/LanguageContext"
+import { personalInfo, socialLinks } from "@/lib/constants"
 
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
@@ -18,6 +19,7 @@ const outfit = Outfit({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://its.aldozeno.my.id"),
   title: "Ewaldo Zenobia — AIoT Electrical Engineer & Creative Developer",
   description:
     "Personal portfolio of Ewaldo Zenobia — an AIoT electrical engineer crafting elegant, performant digital experiences.",
@@ -29,6 +31,12 @@ export const metadata: Metadata = {
     siteName: "Ewaldo Zenobia",
     locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ewaldo Zenobia — Portfolio",
+    description:
+      "AIoT electrical engineer crafting elegant, performant digital experiences.",
   },
   robots: { index: true, follow: true },
 }
@@ -60,6 +68,30 @@ export default function RootLayout({
           {children}
         </LanguageProvider>
 
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Person",
+                  name: personalInfo.name,
+                  jobTitle: personalInfo.title,
+                  email: personalInfo.email,
+                  url: "https://its.aldozeno.my.id",
+                  sameAs: socialLinks.map((l) => l.url),
+                },
+                {
+                  "@type": "WebSite",
+                  name: "Ewaldo Zenobia",
+                  url: "https://its.aldozeno.my.id",
+                  description: "Personal portfolio of Ewaldo Zenobia — an AIoT electrical engineer crafting elegant, performant digital experiences.",
+                },
+              ],
+            }),
+          }}
+        />
       </body>
     </html>
   )

@@ -1,13 +1,15 @@
 'use client'
 
+import dynamic from "next/dynamic"
 import { personalInfo, skills } from "@/lib/constants"
 import TiltedCard from "./TiltedCard"
-import LogoLoop from "./LogoLoop"
 import type { LogoItem } from "./LogoLoop"
-import * as FaIcons from "react-icons/fa"
-import LightRays from "./LightRays"
+import { FaCode, FaReact, FaNodeJs, FaPython, FaPalette, FaDatabase, FaDocker, FaProjectDiagram, FaCog } from "react-icons/fa"
 import { useLanguage } from "@/contexts/LanguageContext"
 import HorizontalScroll from "./HorizontalScroll"
+
+const LightRays = dynamic(() => import("./LightRays"), { ssr: false })
+const LogoLoop = dynamic(() => import("./LogoLoop"), { ssr: false })
 
 const levelColors: Record<string, string> = {
   expert: "bg-[#3b82f6]/10 text-[#3b82f6] border-[#3b82f6]/20",
@@ -17,8 +19,12 @@ const levelColors: Record<string, string> = {
 
 const iconStyle = "text-3xl"
 
+const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+  FaCode, FaReact, FaNodeJs, FaPython, FaPalette, FaDatabase, FaDocker, FaProjectDiagram, FaCog,
+}
+
 const skillLogoItems: LogoItem[] = skills.map((skill) => {
-  const Icon = (FaIcons as Record<string, React.ComponentType<{ className?: string }>>)[skill.icon]
+  const Icon = iconMap[skill.icon]
   return {
     node: (
       <span className={`flex items-center justify-center w-16 h-16 rounded-full border cursor-default ${levelColors[skill.level]}`}>

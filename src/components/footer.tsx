@@ -4,12 +4,16 @@ import { useRef } from "react"
 import { useGSAP } from "@gsap/react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import dynamic from "next/dynamic"
 import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope, FaCalendarAlt } from "react-icons/fa"
 import { personalInfo, socialLinks } from "@/lib/constants"
-import Iridescence from "@/components/Iridescence"
 import { useLanguage } from "@/contexts/LanguageContext"
 
+const Iridescence = dynamic(() => import("@/components/Iridescence"), { ssr: false })
+
 gsap.registerPlugin(ScrollTrigger)
+
+const currentYear = new Date().getFullYear()
 
 const socialIcons: Record<string, React.ReactNode> = {
   GitHub: <FaGithub className="w-4 h-4" />,
@@ -101,7 +105,7 @@ export default function Footer() {
             </div>
 
             <p className="mt-6 text-center text-[11px] text-white/60">
-              {t('footer.copyright').replace('{year}', String(new Date().getFullYear())).replace('{name}', personalInfo.name)}
+              {t('footer.copyright').replace('{year}', String(currentYear)).replace('{name}', personalInfo.name)}
             </p>
           </div>
         </div>

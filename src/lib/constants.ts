@@ -46,6 +46,25 @@ export const achievements = [
   },
 ]
 
+export const courses = [
+  {
+    title: "Claude Code in Action",
+    platform: "Anthropic",
+    date: "Mar 2026",
+    skills: ["AI Engineering", "LLM Integration", "Agentic Systems", "Production AI Apps"],
+    credentialUrl: "https://verify.skilljar.com/c/ya8wg6s3nfxx",
+    image: "/images/certificates/claude-code.jpg",
+  },
+  {
+    title: "Belajar Dasar AI",
+    platform: "Dicoding Indonesia",
+    date: "Nov 2025",
+    skills: ["Python", "Machine Learning", "AI Fundamentals"],
+    credentialUrl: "https://www.dicoding.com/certificates/QLZ969JJ7Z5D",
+    image: "/images/certificates/dicoding-ai.png",
+  },
+]
+
 export type ProjectTier = 'recent' | 'best' | 'normal'
 
 export const projects: {
@@ -160,30 +179,63 @@ export const projects: {
   },
 ]
 
-export const experience = [
+export type ExperienceType = 'Industri' | 'Riset' | 'Organisasi' | 'Teknis'
+
+export const experience: {
+  role: string
+  company: string
+  period: string
+  type: ExperienceType
+  description: string
+  years: string
+}[] = [
   {
-    role: "Senior Software Engineer",
-    company: "Tech Corp",
-    period: "2023 — Present",
-    description: "Leading the platform team, architecting micro-frontend infrastructure and establishing frontend best practices across 6 product squads.",
+    role: "IIoT & Automation Engineering Intern",
+    company: "PT Mokko Otomasi Indonesia",
+    period: "Sep–Dec 2025",
+    years: "2026",
+    type: "Industri",
+    description: "Assisted in developing IIoT and automation solutions for industrial clients, working with PLC programming, SCADA systems, and real-time data acquisition for manufacturing process optimization.",
   },
   {
-    role: "Full-Stack Developer",
-    company: "Digital Agency",
-    period: "2021 — 2023",
-    description: "Built custom web applications for enterprise clients. Delivered 15+ projects on time while mentoring junior developers.",
+    role: "Research Assistant — Geospatial & Maritime Navigation",
+    company: "PPNS",
+    period: "Sep 2024–Jan 2026",
+    years: "2026",
+    type: "Riset",
+    description: "Conducted research on geospatial analysis and maritime navigation systems, processing satellite imagery and AIS data to support vessel tracking and route optimization studies.",
   },
   {
-    role: "Frontend Developer",
-    company: "StartupXYZ",
-    period: "2019 — 2021",
-    description: "Developed the company's flagship SaaS product from MVP to 50k users. Implemented real-time collaboration features using WebSockets.",
+    role: "Research Assistant — Underwater Mapping & Drone Echosounder",
+    company: "PPNS",
+    period: "Feb–May 2025",
+    years: "2025",
+    type: "Riset",
+    description: "Participated in underwater terrain mapping using drone-mounted echosounders, processing bathymetric data and contributing to research publications on shallow-water survey methods.",
   },
   {
-    role: "Junior Developer",
-    company: "WebWorks",
-    period: "2017 — 2019",
-    description: "Started career building responsive WordPress sites and custom themes. Transitioned to React-based SPA development.",
+    role: "CO-Chief Executive KOMINFO",
+    company: "HIMA Teknik Otomasi",
+    period: "Feb–Dec 2024",
+    years: "2024",
+    type: "Organisasi",
+    description: "Led the information and communication division of the Automation Engineering student association, managing internal documentation, social media presence, and inter-departmental coordination.",
+  },
+  {
+    role: "Chief of Media & Info",
+    company: "Marine Robotic Community",
+    period: "Jan–Dec 2023",
+    years: "2023",
+    type: "Organisasi",
+    description: "Oversaw media and information strategies for the marine robotics community, producing technical documentation, promotional content, and coverage of robotics competitions and workshops.",
+  },
+  {
+    role: "SAR Robot Programmer",
+    company: "Marine Robotic Community",
+    period: "Jan 2022–Jul 2023",
+    years: "2022",
+    type: "Teknis",
+    description: "Developed control and navigation software for search-and-rescue robots, implementing sensor fusion, autonomous navigation algorithms, and remote operation interfaces for competitive robotics.",
   },
 ]
 

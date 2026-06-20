@@ -26,6 +26,19 @@ function reduceMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
+const projectsByCategory = projects.reduce((map, p) => {
+  const list = map.get(p.category) ?? []
+  list.push(p)
+  return map.set(p.category, list)
+}, new Map<string, typeof projects>())
+
+const projectIndexMap = new Map(projects.map((p, i) => [p.title, i] as const))
+
+const menuItems = categories.map((cat) => {
+  const first = projects.find((p) => p.category === cat.key)
+  return { link: '#projects', text: cat.label, image: first?.image ?? '' }
+})
+
 export default function Projects() {
   const { t } = useLanguage()
   const [activeCategory, setActiveCategory] = useState<typeof categories[0] | null>(null)
@@ -35,15 +48,6 @@ export default function Projects() {
   const panelRef = useRef<HTMLDivElement>(null)
   const cardsRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLElement | null>(null)
-
-  const menuItems = categories.map((cat) => {
-    const first = projects.find((p) => p.category === cat.key)
-    return {
-      link: '#projects',
-      text: cat.label,
-      image: first?.image ?? '',
-    }
-  })
 
   const openModal = useCallback((text: string, triggerEl: HTMLElement) => {
     const cat = categories.find((c) => c.label === text)
@@ -63,10 +67,8 @@ export default function Projects() {
   }, [openModal])
 
   const catProjects = activeCategory
-    ? projects.filter((p) => p.category === activeCategory.key)
+    ? (projectsByCategory.get(activeCategory.key) ?? [])
     : []
-
-
 
   useGSAP(() => {
       gsap.from('.flowing-item', {
@@ -277,7 +279,7 @@ export default function Projects() {
               <div className="p-6 sm:p-8">
                 <div ref={cardsRef} className="grid md:grid-cols-2 gap-6">
                   {catProjects.map((project) => {
-                    const i = projects.indexOf(project)
+                    const i = projectIndexMap.get(project.title) ?? -1
                     const isSingle = catProjects.length === 1
 
                     return (
@@ -314,9 +316,9 @@ export default function Projects() {
 
                         <div className="absolute inset-0 flex flex-col justify-between p-6 md:p-10">
                           <div className="flex items-start justify-between gap-4">
-                            <h4 className="max-w-sm leading-tight md:text-4xl lg:text-5xl text-3xl text-white tracking-tight group-hover:text-indigo-100 transition-colors duration-300">
+                            <h3 className="max-w-sm leading-tight md:text-4xl lg:text-5xl text-3xl text-white tracking-tight group-hover:text-indigo-100 transition-colors duration-300">
                               {project.title}
-                            </h4>
+                            </h3>
                             <div className="flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md px-3 py-1 text-xs font-medium text-white group-hover:bg-white/20 transition-all duration-300 shrink-0">
                               {project.year} · {project.tier === 'recent' ? 'Latest' : project.tier === 'best' ? 'Featured' : project.tech[0]}
                               {project.tier === 'recent' && (

@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useState, useCallback, type ReactNode } from 'react'
+import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from 'react'
 import translations, { type Lang } from '@/lib/translations'
 
 type LanguageContextType = {
@@ -26,6 +26,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const val = translations[lang][key]
     if (!Array.isArray(val)) return [String(val)]
     return val as string[]
+  }, [lang])
+
+  useEffect(() => {
+    document.documentElement.lang = lang
   }, [lang])
 
   return (
