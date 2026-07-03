@@ -79,3 +79,8 @@ BEFORE writing any code, the agent MUST:
 - Dead components removed (MagicBento, Aurora, Silk, CountUp, pre-footer — ~1.8k lines)
 - Heavy components lazy-loaded via `next/dynamic`: Iridescence (hero + footer), LightRays + LogoLoop (about)
 - Next: pick a feature, bugfix, or preview with `npm run dev`
+
+<!-- SPECKIT START -->
+For additional context about technologies to be used, project structure,
+shell commands, and other important information, read the current plan
+<!-- SPECKIT END -->
