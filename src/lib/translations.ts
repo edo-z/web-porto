@@ -81,7 +81,7 @@ const translations: Record<Lang, Record<string, TranslationValue>> = {
     'experience.5.description': 'Developed control and navigation software for search-and-rescue robots, implementing sensor fusion, autonomous navigation algorithms, and remote operation interfaces for competitive robotics.',
 
     'chat.title': 'AI Assistant',
-    'chat.model': 'Llama 3.2 via RAG',
+    'chat.model': 'openai via RAG',
     'chat.badge': 'Knowledge Base',
     'chat.greeting': 'Hi! I\'m the AI assistant for this portfolio. Ask me about Ewaldo\'s skills, projects, experience, or anything else!',
     'chat.placeholder': 'Ask me anything...',
